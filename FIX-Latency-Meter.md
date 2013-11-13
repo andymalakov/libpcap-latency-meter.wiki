@@ -5,4 +5,4 @@ Tool intercepts inbound and outbound TCP packets containing FIX messages. It mat
 This tool can monitor latency of live network traffic or processof previously captured traffic in pcap format (for example produced by [Wireshark](http://www.wireshark.org/)).
 
 ## License
-This tool includes jNetPcap software developed by Sly Technologies and distributed under LGPL license free of charge and royalties.
+This tool includes [jNetPcap](http://www.jnetpcap.com/) software developed by Sly Technologies and distributed under LGPL license free of charge and royalties.
