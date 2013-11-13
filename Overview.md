@@ -4,7 +4,7 @@
 ### How does it work?
 The tool intercepts inbound and outbound TCP packets containing FIX messages. All captured packets carry time stamps. This tool matches outbound packets with corresponding inbound packets using some kind of correlation key (Usually a value of FIX tags). 
 
-For example, this tool can be used measure latency of trading signals. FX market data feed usually contain a field QuoteEntryID(299), while FX orders may contain a field QuoteID(117). Tool can correlate inbound and outbound messages based on the value provided in these tags.
+For example, this tool can be used measure latency of trading signals. FX market data feed usually contain a field [QuoteEntryID(299)](http://btobits.com/fixopaedia/fixdic44/tag_299_QuoteEntryID_.html), while FX orders may contain a field [QuoteID(117)](http://btobits.com/fixopaedia/fixdic42/tag_117_QuoteID_.html). Tool can correlate inbound and outbound messages based on the value provided in these tags.
 
 Simple statistics (min/max/avg) is printed out during run time and latency log of each signal is recorded into CSV file.
 
