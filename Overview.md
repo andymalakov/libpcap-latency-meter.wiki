@@ -15,7 +15,7 @@ This tool is based on [jNetPcap](http://www.jnetpcap.com/) library, which is in 
 ###How precise is it?
 Time stamps of each packet come from libpcap (WinPcap) library, which in turn gets them from the operating system kernel. WinPcap has microsecond precision, while libpcap has nanosecond precision.
 
-###How to use it
+###How to use it?
 
 See [Quick Start wiki page](QuickStart).
 
@@ -26,4 +26,6 @@ This tool is provided "as is" without warranty of any kind and is to be used at 
 ### License
 This tool includes [jNetPcap](http://www.jnetpcap.com/) software developed by Sly Technologies and distributed under LGPL license free of charge and royalties.
 
+
+***
 This tool has been tested with WinPcap version 4.1.3 and jNetPcap 1.4.r1425 on Windows 7 SP1 Professional. 
