@@ -13,7 +13,7 @@ Out of the box tool provides microsecond precision. Timestamps come from libpcap
 
 ###How to use it
 
-See [QuickStart]
+See [Quick Start wiki page](QuickStart).
 
 ##Disclaimer
 
