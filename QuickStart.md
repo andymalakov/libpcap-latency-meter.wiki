@@ -1,10 +1,18 @@
-# Build
+# Compile
 ##Ant users
 Build using Apache Ant:
-`cd fix-latency-meter`
-`ant build`
+```cd fix-latency-meter
+ant build
+```
+##Maven users
 
-# Test
+TODO
+
+## IntelliJ IDEA users
+
+TODO
+
+# Run
 ## Process network capture file
 
 cd bin
