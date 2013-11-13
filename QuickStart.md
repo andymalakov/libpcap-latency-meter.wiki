@@ -1,19 +1,19 @@
-# Compile
-##Ant users
+## Compile
+###Ant users
 Build using Apache Ant:
 ```cd fix-latency-meter
 ant build
 ```
-##Maven users
+###Maven users
 
 TODO
 
-## IntelliJ IDEA users
+### IntelliJ IDEA users
 
 TODO
 
-# Run
-## Process network capture file
+## Run
+### Process network capture file
 
 cd bin
 java -classpath ../target/fix-latency-meter-0.1.RC1.jar;../lib/jnetpcap.jar org.tinyfix.latency.LiveCaptureProcessor
