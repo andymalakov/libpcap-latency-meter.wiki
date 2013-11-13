@@ -27,7 +27,7 @@ Network devices found:
 #0: \Device\NPF_{0093D9BE-190D-4B59-BF8F-D9CE04004DBE} [Marvell Yukon Ethernet Controller.]
 #1: \Device\NPF_{BC81C4FC-242F-4F1C-9DAD-EA9523CC992D} [Intel(R) PRO/100 VE Network Connection (Microsoft's Packet Scheduler) ]
 ```
-You will need interface ID (zero-based index of adapter in the above list) to setup live capture.
+You will need interface ID to setup live capture (zero-based index of adapter in the above list).
 
 Command line arguments:
 
@@ -37,7 +37,18 @@ Command line arguments:
 4. Destination port number for _outbound_ traffic (2508).
 5. FIX Tag value containing correlation ID in _outbound_ messages (We specified tag QuoteID(117)).
 6. Capture filter
-7. Optional parameter specifying CSV file to produce
+7. Optional parameter specifying CSV file to produce.
 
 
 ``live-traffic 0 2509 299 2508 117  "(tcp src port 2509) or (tcp dst port 2508)"  latency.csv``
+
+TODO: Generate capture filter automatically?
+
+### Captured traffic processing
+
+This tool can also process previously captured network traffic
+
+
+
+##Known limitations
+* Tool cannot handle large FIX messages. That is we currently do not re-assemble large FIX messages that were split between multiple TCP packets. We assume that your network's layer maximum packet size (MTU) is large enough to fit FIX messages that you are capturing. This should be true for most FIX traffic, with exception of SecurityDefinition(d) and MarketData-Snapshot/FullRefresh(W) messages containing many repeating groups.
