@@ -19,11 +19,11 @@ Time stamps of each packet come from libpcap (WinPcap) library, which in turn ge
 
 See [Quick Start wiki page](QuickStart).
 
-##Disclaimer
-
-This tool has been tested with WinPcap version 4.1.3 and jNetPcap 1.4.r1425 on Windows 7 SP1 Professional. 
+###Disclaimer
 
 This tool is provided "as is" without warranty of any kind and is to be used at your own risk. 
 
-## License
+### License
 This tool includes [jNetPcap](http://www.jnetpcap.com/) software developed by Sly Technologies and distributed under LGPL license free of charge and royalties.
+
+This tool has been tested with WinPcap version 4.1.3 and jNetPcap 1.4.r1425 on Windows 7 SP1 Professional. 
