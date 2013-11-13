@@ -1,5 +1,5 @@
 ### What is it?
-This is a small tool that measures time difference between inbound and outbound FIX messages.
+**FIX Latency Meter** is a small tool that measures time difference between inbound and outbound FIX messages.
 
 ### How does it work?
 The tool intercepts inbound and outbound TCP packets containing FIX messages. All captured packets carry time stamps. This tool matches outbound packets with corresponding inbound packets using some kind of correlation key (Usually a value of FIX tags). Simple statistics (MIN/MAX/AVG) is printed out into console and log is recorded in CSV format.
