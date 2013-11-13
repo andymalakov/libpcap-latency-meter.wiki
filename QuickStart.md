@@ -1,9 +1,8 @@
 # Build
-
+##Ant users
 Build using Apache Ant:
-
-cd fix-latency-meter
-ant build
+`cd fix-latency-meter`
+`ant build`
 
 # Test
 ## Process network capture file
