@@ -2,14 +2,18 @@
 **FIX Latency Meter** is a small tool that measures time difference between inbound and outbound FIX messages.
 
 ### How does it work?
-The tool intercepts inbound and outbound TCP packets containing FIX messages. All captured packets carry time stamps. This tool matches outbound packets with corresponding inbound packets using some kind of correlation key (Usually a value of FIX tags). Simple statistics (MIN/MAX/AVG) is printed out into console and log is recorded in CSV format.
+The tool intercepts inbound and outbound TCP packets containing FIX messages. All captured packets carry time stamps. This tool matches outbound packets with corresponding inbound packets using some kind of correlation key (Usually a value of FIX tags). 
+
+For example, this tool can be used measure latency of trading signals. FX market data feed usually contain a field QuoteEntryID(299), while FX orders may contain a field QuoteID(117). Tool can correlate inbound and outbound messages based on the value provided in these tags.
+
+Simple statistics (min/max/avg) is printed out during run time and latency log of each signal is recorded into CSV file.
 
 This tool can monitor latency of live network traffic or process previously captured traffic in pcap format (for example produced by [Wireshark](http://www.wireshark.org/)).
 
 This tool is based on [jNetPcap](http://www.jnetpcap.com/) library, which is in turn is a wrapper around [libpcap](http://www.tcpdump.org/).
 
 ###How precise is it?
-Out of the box tool provides microsecond precision. Timestamps come from libpcap (WinPcap) library, which in turn gets them from the operating system kernel. If the capture data is loaded from a capture file, Wireshark obviously gets the data from that file. WinPcap has 1 microsecond precision, while libpcap has nanosecond precision.
+Time stamps of each packet come from libpcap (WinPcap) library, which in turn gets them from the operating system kernel. WinPcap has microsecond precision, while libpcap has nanosecond precision.
 
 ###How to use it
 
