@@ -46,9 +46,14 @@ TODO: Generate capture filter automatically?
 
 ### Captured traffic processing
 
-This tool can also process previously captured network traffic
+This tool can also process previously captured network traffic. For example you can setup your own capture using Wireshark or TCPDump and later process it via this tool. 
 
+Command line syntax is similar
 
+```
+cd bin
+filed-traffic 0 2509 299 2508 117 latency.csv
+```
 
 ##Known limitations
 * Tool cannot handle large FIX messages. That is we currently do not re-assemble large FIX messages that were split between multiple TCP packets. We assume that your network's layer maximum packet size (MTU) is large enough to fit FIX messages that you are capturing. This should be true for most FIX traffic, with exception of SecurityDefinition(d) and MarketData-Snapshot/FullRefresh(W) messages containing many repeating groups.
