@@ -26,13 +26,13 @@ Network devices found:
 ```
 You will need interface ID (zero-based index of adapter in the above list) to setup live capture.
 
-Let's monitor latency on interface #0. 
+Command line arguments:
 
 1. Interface to monitor traffic on (let's use interface #0).
 2. Source port number for _inbound_ traffic (2509).
-3. FIX Tag value containing correlation ID in _inbound_ messages (We specified tag QuoteEntryID(299)").
+3. FIX Tag value containing correlation ID in _inbound_ messages (We specified tag QuoteEntryID(299)).
 4. Destination port number for _outbound_ traffic (2508).
-5. FIX Tag value containing correlation ID in _outbound_ messages (We specified tag QuoteID(117)").
+5. FIX Tag value containing correlation ID in _outbound_ messages (We specified tag QuoteID(117)).
 6. Capture filter
 7. Optional parameter specifying CSV file to produce
 
