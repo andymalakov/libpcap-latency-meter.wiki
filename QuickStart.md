@@ -16,10 +16,10 @@ TODO
 ## Run
 ### Live traffic monitoring
 
-If your computer has multiple network adapters or VPN software, you need to obtain a list of network interfaces. Run LiveCaptureProcessor without arguments:
+If your computer has multiple network adapters or VPN software, you need to obtain a list of network interfaces. Run `live-traffic.cmd` without arguments:
 ```
 cd bin
-java -classpath ../target/fix-latency-meter-0.1.RC1.jar;../lib/jnetpcap.jar org.tinyfix.latency.LiveCaptureProcessor
+live-traffic
 ```
 
 You will see an output like:
@@ -30,4 +30,4 @@ Network devices found:
 ```
 You will need interface ID (zero-based index of adapter in the above list) to setup live capture:
 
-``java -classpath ../target/fix-latency-meter-0.1.RC1.jar;../lib/jnetpcap.jar org.tinyfix.latency.LiveCaptureProcessor 0 2509 271 2508 117  "(tcp src port 2509) or (tcp dst port 2508)"  latency.csv``
+``live-traffic 0 2509 271 2508 117  "(tcp src port 2509) or (tcp dst port 2508)"  latency.csv``
