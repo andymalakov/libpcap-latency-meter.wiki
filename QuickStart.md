@@ -1,13 +1,13 @@
 General description of this tool can be found [here](Overview).
 
 ## Install
-#Libpcap library
+###Libpcap library
 Download and install **libpcap**. 
 * Linux users: download and install [libpcap](http://www.tcpdump.org/). We tested with version 1.4.0. You need to extract .tar and build it. Installation instructions can be found on [internet](http://www.linuxfromscratch.org/blfs/view/svn/basicnet/libpcap.html).
 
 * Windows users should install [winpcap](http://www.winpcap.org/). We tested with version 4.1.3.
 
-#jNetPcap Java wrapper
+###jNetPcap Java wrapper
 
 Download (jNetPcap](http://jnetpcap.com/download) for your OS. We tested with version 1.4.r1425. 
 
