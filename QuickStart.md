@@ -22,9 +22,7 @@ Build using Apache Ant:
 cd fix-latency-meter
 ant build
 ```
-###Maven users
 
-TODO
 
 ## Run
 ### Live traffic monitoring
