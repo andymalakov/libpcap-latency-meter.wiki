@@ -1,15 +1,18 @@
 General description of this tool can be found [here](Overview).
 
 ## Install
-###Libpcap library
+###1. Libpcap library
 Download and install **libpcap**. 
 * Linux users: download and install [libpcap](http://www.tcpdump.org/). We tested with version 1.4.0. You need to extract .tar and build it. Installation instructions can be found on [internet](http://www.linuxfromscratch.org/blfs/view/svn/basicnet/libpcap.html).
 
 * Windows users should install [winpcap](http://www.winpcap.org/). We tested with version 4.1.3.
 
-###jNetPcap Java wrapper
+###2. jNetPcap Java wrapper
 
-Download (jNetPcap](http://jnetpcap.com/download) for your OS. We tested with version 1.4.r1425. 
+* Download (jNetPcap)(http://jnetpcap.com/download) for your OS. We tested with version 1.4.r1425. 
+* Windows users: Copy native libraries 'jnetpcap.dll' and 'jnetpcap-pcap100.dll'  into FIX_LATENCY_METER\bin. 
+* Linux users: Copy native library 'libjnetpcap.so'  into FIX_LATENCY_METER\bin. 
+* Copy 'jnetpcap.jar' into FIX_LATENCY_METER\lib.
 
 
 ## Compile
