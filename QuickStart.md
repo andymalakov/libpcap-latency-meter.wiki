@@ -13,9 +13,9 @@ Download and install **libpcap**.
 ###2. Install jNetPcap Java wrapper
 
 * Download [jNetPcap](http://jnetpcap.com/download) library release for your OS. We tested with version 1.4.r1425. 
-* Copy native libraries from this library into FIX_LATENCY_METER\bin. Windows users need to copy `jnetpcap.dll` and `jnetpcap-pcap100.dll`.  Linux users should copy `libjnetpcap.so`. 
+* Copy native libraries from this library into FIX_LATENCY_METER/bin. Windows users need to copy `jnetpcap.dll` and `jnetpcap-pcap100.dll`.  Linux users should copy `libjnetpcap.so`. 
 
-* Copy `jnetpcap.jar` into FIX_LATENCY_METER\lib.
+* Copy `jnetpcap.jar` into FIX_LATENCY_METER/lib.
 
 ## Compile
 ###Ant users
@@ -30,19 +30,11 @@ ant build
 
 If your computer has multiple network adapters or VPN software, you need to obtain a list of network interfaces. Run `bin\live-traffic.cmd` without arguments:
 ```
-cd bin
+cd FIX_LATENCY_METER/bin
 live-traffic
 ```
-
 You will see an output like:
 ```
-Network devices found:
-#0: \Device\NPF_{0093D9BE-190D-4B59-BF8F-D9CE04004DBE} [Marvell Yukon Ethernet Controller.]
-#1: \Device\NPF_{BC81C4FC-242F-4F1C-9DAD-EA9523CC992D} [Intel(R) PRO/100 VE Network Connection (Microsoft's Packet Scheduler) ]
-```
-You will need interface ID to setup live capture (zero-based index of adapter in the above list).
-
-
 COMMAND LINE ARGUMENTS:
 	-in:<protocol-handler>	- Specifies inbound protocol handler. For example: -in:timebase 
 	-out:<protocol-handler>	- Specifies outbound protocol handler. For example: -out:fix:299
@@ -52,19 +44,18 @@ COMMAND LINE ARGUMENTS:
 
 Network devices found:
 #0: \Device\NPF_{0093D9BE-190D-4B59-BF8F-D9CE04004DBE} [Marvell Yukon Ethernet Controller.]
+#1: \Device\NPF_{BC81C4FC-242F-4F1C-9DAD-EA9523CC992D} [Intel(R) PRO/100 VE Network Connection (Microsoft's 
+Packet Scheduler) ]
+```
 
-Command line arguments:
+You will need select network card you want to capture packets on. Let's assume we want to capture network packets on Yukon network card from the above list. It has index #0. In this case we need to run with argument `-interface:0`.
 
-1. Interface to monitor traffic on (let's use interface #0).
-2. Source port number for _inbound_ traffic (2509).
-3. FIX Tag value containing correlation ID in _inbound_ messages (We specified tag QuoteEntryID(299)).
-4. Destination port number for _outbound_ traffic (2508).
-5. FIX Tag value containing correlation ID in _outbound_ messages (We specified tag QuoteID(117)).
-6. Capture filter
-7. Optional parameter specifying CSV file to produce.
+The following example shows how to capture FIX conversation with Integral FX Inside FIX Server. Server offers two FIX connection: Market Data Session is running on port 2508. Trading Session is running on port 2509. We are going to parse inbound FIX market data and extract tag QuoteEntryID(299) from bids and asks. For outbound traffic we are going parse outbound FIX messages and extract tag QuoteID(117) from trade orders. Utility is going to correlate inbound and outbound messages based on the quote IDs.
 
 
-``live-traffic 0 2509 299 2508 117  "(tcp src port 2509) or (tcp dst port 2508)"  latency.csv``
+```
+live-traffic.cmd -interface:0 -in:fix:299 -out:fix:117 -dir:2509:2508 "-filter:(tcp src port 2509) or (tcp dst port 2508)"
+```
 
 TODO: Generate capture filter automatically?
 
