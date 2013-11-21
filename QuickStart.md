@@ -1,28 +1,29 @@
 General description of this tool can be found [here](Overview).
 
 ## Install
-###1. Libpcap library
+
+Download project sources. The following notes assume that you placed them into FIX_LATENCY_METER directory.
+
+###1. Install Libpcap library
 Download and install **libpcap**. 
 * Linux users: download and install [libpcap](http://www.tcpdump.org/). We tested with version 1.4.0. You need to extract .tar and build it. Installation instructions can be found on [internet](http://www.linuxfromscratch.org/blfs/view/svn/basicnet/libpcap.html).
 
 * Windows users should install [winpcap](http://www.winpcap.org/). We tested with version 4.1.3.
 
-###2. jNetPcap Java wrapper
+###2. Install jNetPcap Java wrapper
 
 * Download [jNetPcap](http://jnetpcap.com/download) library release for your OS. We tested with version 1.4.r1425. 
 * Copy native libraries from this library into FIX_LATENCY_METER\bin. Windows users need to copy `jnetpcap.dll` and `jnetpcap-pcap100.dll`.  Linux users should copy `libjnetpcap.so`. 
 
 * Copy `jnetpcap.jar` into FIX_LATENCY_METER\lib.
 
-
 ## Compile
 ###Ant users
 Build using Apache Ant:
 ```
-cd fix-latency-meter
+cd FIX_LATENCY_METER
 ant build
 ```
-
 
 ## Run
 ### Live traffic monitoring
@@ -40,6 +41,17 @@ Network devices found:
 #1: \Device\NPF_{BC81C4FC-242F-4F1C-9DAD-EA9523CC992D} [Intel(R) PRO/100 VE Network Connection (Microsoft's Packet Scheduler) ]
 ```
 You will need interface ID to setup live capture (zero-based index of adapter in the above list).
+
+
+COMMAND LINE ARGUMENTS:
+	-in:<protocol-handler>	- Specifies inbound protocol handler. For example: -in:timebase 
+	-out:<protocol-handler>	- Specifies outbound protocol handler. For example: -out:fix:299
+	-csv:filename	- Specifies file name of output file will latencies stats. [Optional]
+	-interface:N	- Specifies index of interface to listen on. Default is 0.
+	-filter:<capture filter>	- Specifies LIBPCAP capture filter, for example: "(tcp src port 2509) or (tcp dst port 2508)"
+
+Network devices found:
+#0: \Device\NPF_{0093D9BE-190D-4B59-BF8F-D9CE04004DBE} [Marvell Yukon Ethernet Controller.]
 
 Command line arguments:
 
@@ -60,11 +72,12 @@ TODO: Generate capture filter automatically?
 
 This tool can also process previously captured network traffic. For example you can setup your own capture using Wireshark or TCPDump and later process it via this tool. 
 
+
 Command line syntax is similar
 
 ```
 cd bin
-filed-traffic 0 2509 299 2508 117 latency.csv
+filed-traffic -pcap:d:\projects\fix-latency-meter\data\timebase.pcap  -in:fix:299 -out:fix:117 -dir:2509:2508
 ```
 
 ##Known limitations
