@@ -9,10 +9,10 @@ Download and install **libpcap**.
 
 ###2. jNetPcap Java wrapper
 
-* Download (jNetPcap)(http://jnetpcap.com/download) for your OS. We tested with version 1.4.r1425. 
-* Windows users: Copy native libraries `jnetpcap.dll` and `jnetpcap-pcap100.dll`  into **FIX_LATENCY_METER\bin**. 
-* Linux users: Copy native library `libjnetpcap.so`  into **FIX_LATENCY_METER\bin**. 
-* Copy `jnetpcap.jar` into **FIX_LATENCY_METER\lib**.
+* Download [jNetPcap](http://jnetpcap.com/download) library release for your OS. We tested with version 1.4.r1425. 
+* Copy native libraries from this library into FIX_LATENCY_METER\bin. Windows users need to copy `jnetpcap.dll` and `jnetpcap-pcap100.dll`.  Linux users should copy `libjnetpcap.so`. 
+
+* Copy `jnetpcap.jar` into FIX_LATENCY_METER\lib.
 
 
 ## Compile
