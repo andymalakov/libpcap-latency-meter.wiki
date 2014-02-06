@@ -4,9 +4,13 @@
 ### How does it work?
 The tool intercepts inbound and outbound TCP packets containing FIX messages. All captured packets carry time stamps. This tool matches outbound packets with corresponding inbound packets using some kind of correlation key (Usually a value of FIX tags). 
 
+![Signal latency](https://raw.github.com/andymalakov/fix-latency-meter/master/doc/signal-latency.png)
+
 For example, this tool can be used measure latency of trading signals. FX market data feed usually contain a field [QuoteEntryID(299)](http://btobits.com/fixopaedia/fixdic44/tag_299_QuoteEntryID_.html), while FX orders may contain a field [QuoteID(117)](http://btobits.com/fixopaedia/fixdic42/tag_117_QuoteID_.html). Tool can correlate inbound and outbound messages based on the value provided in these tags.
 
-Simple statistics (min/max/avg) is printed out during run time and latency log of each signal is recorded into CSV file.
+![Tick-to-Quote packets correlation](https://raw.github.com/andymalakov/fix-latency-meter/master/doc/quote-to-order.png)
+
+Simple statistics (min/max/avg) are printed out during run time and latency log of each signal is recorded into CSV file.
 
 This tool can monitor latency of live network traffic or process previously captured traffic in pcap format (for example produced by [Wireshark](http://www.wireshark.org/)).
 
