@@ -37,4 +37,4 @@ This tool includes [jNetPcap](http://www.jnetpcap.com/) software developed by Sl
 
 
 ***
-This tool has been tested with WinPcap version 4.1.3 and jNetPcap 1.4.r1425 on Windows 7 SP1 Professional. 
+This tool has been tested with WinPcap version 4.1.3 and jNetPcap 1.4.r1425 on Windows Server 2008 SR2, Windows 7 SP1 Professional, and Fedora 19 Linux.
