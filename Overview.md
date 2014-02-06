@@ -19,6 +19,9 @@ Time stamps of each packet come from libpcap (WinPcap) library, which in turn ge
 
 See [Quick Start wiki page](QuickStart).
 
+### Limitations
+Current version does not handle TCP retransmissions and duplicate packets. It is possible to implement protection against these exceptions using JNetPcap API, but currently this is out-of-scope.
+
 ###Disclaimer
 
 This tool is provided "as is" without warranty of any kind and is to be used at your own risk. 
