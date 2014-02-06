@@ -20,7 +20,13 @@ Time stamps of each packet come from libpcap (WinPcap) library, which in turn ge
 See [Quick Start wiki page](QuickStart).
 
 ### Limitations
-Current version does not handle TCP retransmissions and duplicate packets. It is possible to implement protection against these exceptions using JNetPcap API, but currently this is out-of-scope.
+* Current version does not handle TCP retransmissions and duplicate packets. It is possible to implement protection against these exceptions using JNetPcap API, but currently this is out-of-scope.
+
+* Current version doesn't re-assemble messages split between several TCP packets. jNetPcap has examples of doing that.
+
+* Current version relies on strict order of inbound and outbound signals. 
+
+* Any outbound signal must have corresponding inbound signal. Timestamps of inbound signals are stored in ring buffer. Outbound packet processor consumes ring buffer as it searches for matching signal.
 
 ###Disclaimer
 
