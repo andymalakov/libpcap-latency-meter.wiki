@@ -37,8 +37,14 @@ See [Quick Start wiki page](QuickStart).
 This tool is provided "as is" without warranty of any kind and is to be used at your own risk. 
 
 ### License
-This tool includes [jNetPcap](http://www.jnetpcap.com/) software developed by Sly Technologies and distributed under LGPL license free of charge and royalties.
 
+This tool is distributed free of charge and royalties under [LGPL license](http://en.wikipedia.org/wiki/GNU_Lesser_General_Public_License)
+
+Tool includes the following open source libraries:
+
+* [jNetPcap](http://www.jnetpcap.com/) software developed by Sly Technologies.
+* [HdrHistogram](http://hdrhistogram.github.io/HdrHistogram) from Gil Tene.
+* [jUnit](http://junit.org/).
 
 ***
 This tool has been tested with WinPcap version 4.1.3 and jNetPcap 1.4.r1425 on Windows Server 2008 SR2, Windows 7 SP1 Professional, and Fedora 19 Linux.
