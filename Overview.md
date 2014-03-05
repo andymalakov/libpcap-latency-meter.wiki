@@ -17,7 +17,9 @@ This tool can monitor latency of live network traffic or process previously capt
 This tool is based on [jNetPcap](http://www.jnetpcap.com/) library, which is in turn is a wrapper around [libpcap](http://www.tcpdump.org/).
 
 ### Results
-Tool prints brief stats during its run and records latency of every signal into binary file. Binary file can be later converted to CSV format. Also it produces data for percentile histograms like this:
+Tool prints brief stats during its run and records latency of every signal into binary file. Binary file can be later converted to CSV format. 
+
+Additional utility produces percentile histograms from collected latencies (using HdrHistogram):
 
 ![Percentile chart](https://raw.github.com/andymalakov/fix-latency-meter/master/doc/latency-percentile.png)
 
