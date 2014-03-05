@@ -16,8 +16,14 @@ This tool can monitor latency of live network traffic or process previously capt
 
 This tool is based on [jNetPcap](http://www.jnetpcap.com/) library, which is in turn is a wrapper around [libpcap](http://www.tcpdump.org/).
 
+### Results
+Tool prints brief stats during its run and records latency of every signal into binary file. Binary file can be later converted to CSV format. Also it produces data for percentile histograms like this:
+
+![Percentile chart](https://raw.github.com/andymalakov/fix-latency-meter/master/doc/latency-percentile.png)
+
+
 ###How precise is it?
-Time stamps of each packet come from libpcap (WinPcap) library, which in turn gets them from the operating system kernel. WinPcap has microsecond precision, while libpcap has nanosecond precision.
+Time stamps of each packet come from libpcap (WinPcap) library, which in turn gets them from the operating system kernel. WinPcap has [microsecond](http://msdn.microsoft.com/en-us/library/windows/hardware/ff553053%28v=vs.85%29.aspx) precision, while libpcap (Unix origin) has nanosecond precision.
 
 ###How to use it?
 
