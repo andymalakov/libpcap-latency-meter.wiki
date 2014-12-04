@@ -1,9 +1,8 @@
 General description of this tool can be found [here](Overview).
 
 ## Setup
-* [Windows walk-through(Windows)]
-* [Linux walk-through(Windows)]
-
+* [Windows setup walk-through](Windows)
+* [Linux setup walk-through](Windows)
 
 ## Run
 ### Live traffic monitoring
