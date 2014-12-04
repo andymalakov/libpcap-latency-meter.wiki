@@ -1,14 +1,14 @@
 ### What is it?
-**FIX Latency Meter** is a small tool that measures time difference between inbound and outbound FIX messages.
+**LIBPCAP Latency Meter** is a small tool that measures time difference between inbound and outbound TCP packets messages.
 
 ### How does it work?
-The tool intercepts inbound and outbound TCP packets containing FIX messages. All captured packets carry time stamps. This tool matches outbound packets with corresponding inbound packets using some kind of correlation key (Usually a value of FIX tags). 
+The tool intercepts inbound and outbound TCP packets containing your network messages. All captured packets carry time stamps. This tool matches outbound packets with corresponding inbound packets using some kind of correlation key (For example, value of specific FIX tags). 
 
-![Signal latency](https://raw.github.com/andymalakov/fix-latency-meter/master/doc/signal-latency.png)
+![Signal latency](https://raw.github.com/andymalakov/libpcap-latency-meter/master/doc/signal-latency.png)
 
 For example, this tool can be used measure latency of trading signals. FX market data feed usually contain a field [QuoteEntryID(299)](http://btobits.com/fixopaedia/fixdic44/tag_299_QuoteEntryID_.html), while FX orders may contain a field [QuoteID(117)](http://btobits.com/fixopaedia/fixdic42/tag_117_QuoteID_.html). Tool can correlate inbound and outbound messages based on the value provided in these tags.
 
-![Tick-to-Quote packets correlation](https://raw.github.com/andymalakov/fix-latency-meter/master/doc/quote-to-order.png)
+![Tick-to-Quote packets correlation](https://raw.github.com/andymalakov/libpcap-latency-meter/master/doc/quote-to-order.png)
 
 Simple statistics (min/max/avg) are printed out during run time and latency log of each signal is recorded into CSV file.
 
@@ -32,7 +32,7 @@ Time stamps of each packet come from libpcap (WinPcap) library, which in turn ge
 See [Quick Start wiki page](QuickStart).
 
 ### Limitations
-* Current version does not handle TCP retransmissions and duplicate packets. It is possible to implement protection against these exceptions using JNetPcap API, but currently this is out-of-scope.
+* Current version does not handle TCP re-transmissions and duplicate packets. It is possible to implement protection against these exceptions using JNetPcap API, but currently this is out-of-scope.
 
 * Current version doesn't re-assemble messages split between several TCP packets. jNetPcap has examples of doing that.
 
@@ -55,4 +55,7 @@ Tool includes the following open source libraries:
 * [jUnit](http://junit.org/).
 
 ***
-This tool has been tested with WinPcap version 4.1.3 and jNetPcap 1.4.r1425 on Windows Server 2008 SR2, Windows 7 SP1 Professional, and Fedora 19 Linux.
+This tool has been tested with jNetPcap 1.4.r1425 with:
+* Windows platform: Windows Server 2008 SR2, Windows 7 SP1 Professional (WinPcap version 4.1.3)
+* Linux platform: Centos 7.0 and Fedora 19 (LIBPCAP 1.5.3)
+
