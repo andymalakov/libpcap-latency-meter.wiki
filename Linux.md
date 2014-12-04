@@ -67,6 +67,14 @@ In our case interface #0 is local loopback. Interfaces `enp2s0` and `enp3sp` are
     enp2s0  8f7b42ed-e26a-458e-b072-7b24129da9c7  802-3-ethernet  --
     enp3s0  33d09ea0-0c71-4bd6-a21f-16d30ba74d7c  802-3-ethernet  enp3s0
 
+##Troubleshooting
+
+Most errors are caused by missing LIBPCAP, try adding `/usr/lib` to library search path:
+
+    export LD_LIBRARY_PATH=/usr/lib
+
+If this doesn't help, we suggest looking into jNetPcap [release notes](http://sourceforge.net/p/jnetpcap/code/HEAD/tree/jnetpcap/trunk/doc/RELEASE_NOTES.txt).
+
 #Next steps
 
    TODO: Reference to main document
