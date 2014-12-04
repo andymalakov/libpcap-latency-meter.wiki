@@ -4,9 +4,12 @@ The following steps describe how to use this tool on Linux. We used Centos 7.0 (
 
 >The following steps may require root privileges.
 
-##Step 0: Get 
+##Step 0: Get a copy 
 
     git clone https://github.com/andymalakov/libpcap-latency-meter.git
+    ant buildant 
+
+Steps below assume this library resides in libpcap-latency-meter folder.
 
 ##Step 1: LIBPCAP library
 
