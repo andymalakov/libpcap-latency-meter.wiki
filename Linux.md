@@ -1,4 +1,4 @@
-#Linux walkthrough
+#Linux walk-through
 
 The following steps describe how to use this tool on Linux. We used Centos 7.0 (x64).
 
@@ -40,7 +40,11 @@ If you see `libpcap.so.0.9.4 => not found`, you may need to define symbolic link
 
 jNetPcap 1.4 is upward compatible with Libpcap 1.X.
 
-##Step 3: Verify setup
+##Step 3: Build it
+
+    ant build
+
+##Step 4: Verify setup
 
 Let's capture some network traffic. Build script includes `'hello'` target that displays network interfaces discovered by LIBPCAP and captures first few packets from interface #0.
 
@@ -66,7 +70,7 @@ In our case interface #0 is local loopback. Interfaces `enp2s0` and `enp3sp` are
     enp2s0  8f7b42ed-e26a-458e-b072-7b24129da9c7  802-3-ethernet  --
     enp3s0  33d09ea0-0c71-4bd6-a21f-16d30ba74d7c  802-3-ethernet  enp3s0
 
-##Troubleshooting
+###Troubleshooting
 
 Most errors are caused by missing LIBPCAP, try adding `/usr/lib` to library search path:
 
@@ -74,6 +78,5 @@ Most errors are caused by missing LIBPCAP, try adding `/usr/lib` to library sear
 
 If this doesn't help, we suggest looking into jNetPcap [release notes](http://sourceforge.net/p/jnetpcap/code/HEAD/tree/jnetpcap/trunk/doc/RELEASE_NOTES.txt).
 
-#Next steps
-(Overview)
+
    
