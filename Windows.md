@@ -25,12 +25,14 @@ Download and install [winpcap](http://www.winpcap.org/). We tested with version 
 Let's capture some network traffic. Build script includes `'hello'` target that displays network interfaces discovered by WINPCAP and captures first few packets from interface #0.
 
     ant build hello
-    ... TODO...
-
-Network devices found:
-#0: \Device\NPF_{0093D9BE-190D-4B59-BF8F-D9CE04004DBE} [Marvell Yukon Ethernet Controller.]
-#1: \Device\NPF_{BC81C4FC-242F-4F1C-9DAD-EA9523CC992D} [Intel(R) PRO/100 VE Network Connection]
-```
+    hello:
+     [java] Network devices found:
+     [java] #0: \Device\NPF_{0093D9BE-190D-4B59-BF8F-D9CE04004DBE} [Marvell Yukon Ethernet Controller.]
+     [java] #1: \Device\NPF_{BC81C4FC-242F-4F1C-9DAD-EA9523CC992D} [Intel(R) PRO/100 VE Network Connection]
+     [java]
+     [java] Choosing 'Marvell Yukon Ethernet Controller.' on your behalf:
+     [java] Received packet at Thu Dec 04 16:15:36 EST 2014 caplen=107  len=107  ....
+     
 
 #Next steps
 
