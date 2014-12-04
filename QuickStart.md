@@ -1,29 +1,9 @@
 General description of this tool can be found [here](Overview).
 
-## Install
+## Setup
+* [Windows walk-through(Windows)]
+* [Linux walk-through(Windows)]
 
-Download project sources. The following notes assume that you placed them into LATENCY_METER directory.
-
-###1. Install Libpcap library
-Download and install **libpcap**. 
-* Linux users: download and install [libpcap](http://www.tcpdump.org/). We tested with version 1.4.0. You need to extract .tar and build it. Installation instructions can be found on [internet](http://www.linuxfromscratch.org/blfs/view/svn/basicnet/libpcap.html).
-
-* Windows users should install [winpcap](http://www.winpcap.org/). We tested with version 4.1.3.
-
-###2. Install jNetPcap Java wrapper
-
-* Download [jNetPcap](http://jnetpcap.com/download) library release for your OS. We tested with version 1.4.r1425. 
-* Copy native libraries from this library into LATENCY_METER/bin. Windows users need to copy `jnetpcap.dll` and `jnetpcap-pcap100.dll`.  Linux users should copy `libjnetpcap.so`. 
-
-* Copy `jnetpcap.jar` into LATENCY_METER/lib.
-
-## Compile
-###Ant users
-Build using Apache Ant:
-```
-cd LATENCY_METER
-ant build
-```
 
 ## Run
 ### Live traffic monitoring
