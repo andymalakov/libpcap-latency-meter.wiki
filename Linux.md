@@ -43,10 +43,32 @@ jNetPcap 1.4 is upward compatible with Libpcap 1.X.
 
 ##Step 3: Verify setup
 
-Let's capture some traffic. First we need to lookup network interfaces:
+Let's capture some network traffic. Build script includes `'hello'` target that displays network interfaces discovered by LIBPCAP and captures first few packets from interface #0.
+
+    ant hello
+    hello:
+	 [java] Network devices found:
+	 [java] #0: lo [No description available]
+	 [java] #1: any [Pseudo-device that captures on all interfaces]
+	 [java] #2: enp3s0 [No description available]
+	 [java] #3: enp2s0 [No description available]
+	 [java] #4: usbmon1 [USB bus number 1]
+	 [java] #5: nfqueue [Linux netfilter queue (NFQUEUE) interface]
+	 [java] #9: nflog [Linux netfilter log (NFLOG) interface]
+	 [java]
+	 [java] Choosing 'lo' on your behalf:
+	 [java] Received packet at Thu Dec 04 15:49:12 EST 2014 caplen=296  len=296  jNetPcap rocks!
+	 [java] Received packet at Thu Dec 04 15:49:12 EST 2014 caplen=66   len=66   jNetPcap rocks!
+	 [java] Received packet at Thu Dec 04 15:49:12 EST 2014 caplen=296  len=296  jNetPcap rocks!
+
+In our case interface #0 is local loopback. Interfaces enp2s0 and enp3sp are network cards:
 
     #nmcli connection show
 
     NAME    UUID                                  TYPE            DEVICE
     enp2s0  8f7b42ed-e26a-458e-b072-7b24129da9c7  802-3-ethernet  --
     enp3s0  33d09ea0-0c71-4bd6-a21f-16d30ba74d7c  802-3-ethernet  enp3s0
+
+#Next steps
+
+   Read command line arguments 
