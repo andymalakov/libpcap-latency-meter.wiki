@@ -54,14 +54,12 @@ Let's capture some network traffic. Build script includes `'hello'` target that 
 	 [java] #3: enp2s0 [No description available]
 	 [java] #4: usbmon1 [USB bus number 1]
 	 [java] #5: nfqueue [Linux netfilter queue (NFQUEUE) interface]
-	 [java] #9: nflog [Linux netfilter log (NFLOG) interface]
+	 [java] #6: nflog [Linux netfilter log (NFLOG) interface]
 	 [java]
 	 [java] Choosing 'lo' on your behalf:
-	 [java] Received packet at Thu Dec 04 15:49:12 EST 2014 caplen=296  len=296  jNetPcap rocks!
-	 [java] Received packet at Thu Dec 04 15:49:12 EST 2014 caplen=66   len=66   jNetPcap rocks!
-	 [java] Received packet at Thu Dec 04 15:49:12 EST 2014 caplen=296  len=296  jNetPcap rocks!
+	 [java] Received packet at Thu Dec 04 15:49:12 EST 2014 caplen=296  len=296 ...
 
-In our case interface #0 is local loopback. Interfaces enp2s0 and enp3sp are network cards:
+In our case interface #0 is local loopback. Interfaces `enp2s0` and `enp3sp` are network cards:
 
     #nmcli connection show
 
@@ -71,4 +69,5 @@ In our case interface #0 is local loopback. Interfaces enp2s0 and enp3sp are net
 
 #Next steps
 
-   Read command line arguments 
+   TODO: Reference to main document
+   
