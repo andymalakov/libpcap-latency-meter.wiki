@@ -1,4 +1,4 @@
-#Windows walkthrough
+#Windows walk-through
 
 The following steps describe how to use this tool on Linux. We used Centos 7.0 (x64).
 
@@ -20,11 +20,14 @@ Download and install [winpcap](http://www.winpcap.org/). We tested with version 
 * Copy `jnetpcap.dll` and `jnetpcap-pcap100.dll` into LATENCY_METER/bin. 
 * Copy `jnetpcap.jar` into LATENCY_METER/lib.
 
-##Step 3: Verify setup
+##Step 3: Build it
+    ant build
+
+##Step 4: Verify setup
 
 Let's capture some network traffic. Build script includes `'hello'` target that displays network interfaces discovered by WINPCAP and captures first few packets from interface #0.
 
-    ant build hello
+    ant hello
     hello:
      [java] Network devices found:
      [java] #0: \Device\NPF_{0093D9BE-190D-4B59-BF8F-D9CE04004DBE} [Marvell Yukon Ethernet Controller.]
@@ -32,9 +35,3 @@ Let's capture some network traffic. Build script includes `'hello'` target that 
      [java]
      [java] Choosing 'Marvell Yukon Ethernet Controller.' on your behalf:
      [java] Received packet at Thu Dec 04 16:15:36 EST 2014 caplen=107  len=107  ....
-     
-
-#Next steps
-
-   TODO: Reference to main document
-   
