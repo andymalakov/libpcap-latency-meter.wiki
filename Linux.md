@@ -48,7 +48,7 @@ jNetPcap 1.4 is upward compatible with Libpcap 1.X.
 
 Let's capture some network traffic. Build script includes `'hello'` target that displays network interfaces discovered by LIBPCAP and captures first few packets from interface #0.
 
-    ant build hello
+    ant hello
     hello:
 	 [java] Network devices found:
 	 [java] #0: lo [No description available]
