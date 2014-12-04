@@ -21,7 +21,7 @@ Tool prints brief stats during its run and records latency of every signal into 
 
 Additional utility produces percentile histograms from collected latencies (using HdrHistogram):
 
-![Percentile chart](https://raw.github.com/andymalakov/fix-latency-meter/master/doc/latency-percentile.png)
+![Percentile chart](https://raw.github.com/andymalakov/libpcap-latency-meter/master/doc/latency-percentile.png)
 
 
 ###How precise is it?
