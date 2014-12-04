@@ -2,7 +2,7 @@ General description of this tool can be found [here](Overview).
 
 ## Install
 
-Download project sources. The following notes assume that you placed them into FIX_LATENCY_METER directory.
+Download project sources. The following notes assume that you placed them into LATENCY_METER directory.
 
 ###1. Install Libpcap library
 Download and install **libpcap**. 
@@ -13,15 +13,15 @@ Download and install **libpcap**.
 ###2. Install jNetPcap Java wrapper
 
 * Download [jNetPcap](http://jnetpcap.com/download) library release for your OS. We tested with version 1.4.r1425. 
-* Copy native libraries from this library into FIX_LATENCY_METER/bin. Windows users need to copy `jnetpcap.dll` and `jnetpcap-pcap100.dll`.  Linux users should copy `libjnetpcap.so`. 
+* Copy native libraries from this library into LATENCY_METER/bin. Windows users need to copy `jnetpcap.dll` and `jnetpcap-pcap100.dll`.  Linux users should copy `libjnetpcap.so`. 
 
-* Copy `jnetpcap.jar` into FIX_LATENCY_METER/lib.
+* Copy `jnetpcap.jar` into LATENCY_METER/lib.
 
 ## Compile
 ###Ant users
 Build using Apache Ant:
 ```
-cd FIX_LATENCY_METER
+cd LATENCY_METER
 ant build
 ```
 
@@ -30,7 +30,7 @@ ant build
 
 If your computer has multiple network adapters or VPN software, you need to obtain a list of network interfaces. Run `bin\live-traffic.cmd` without arguments:
 ```
-cd FIX_LATENCY_METER/bin
+cd LATENCY_METER/bin
 live-traffic
 ```
 You will see an output like:
@@ -67,7 +67,7 @@ Command line syntax is similar
 
 ```
 cd bin
-filed-traffic -pcap:d:\projects\fix-latency-meter\data\timebase.pcap  -in:fix:299 -out:fix:117 -dir:2509:2508
+filed-traffic -pcap:./data/timebase.pcap  -in:fix:299 -out:fix:117 -dir:2509:2508
 ```
 
 ##Known limitations
