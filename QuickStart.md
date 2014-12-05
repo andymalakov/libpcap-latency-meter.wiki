@@ -29,7 +29,7 @@ The following example shows how to capture FIX conversation with Integral FX-Ins
 live-traffic.cmd -interface:0 -in:fix:299 -out:fix:117 -dir:2509:2508 "-filter:(tcp src port 2509) or (tcp dst port 2508)"
 ```
 
-### Captured traffic processing
+### Previously captured traffic processing
 
 This tool can also process previously captured network traffic. For example you can setup your own capture using Wireshark or TCPDump and later process it via this tool. 
 
