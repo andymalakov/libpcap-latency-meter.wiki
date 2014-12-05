@@ -57,5 +57,5 @@ Tool includes the following open source libraries:
 ***
 This tool has been tested with jNetPcap 1.4.r1425 with:
 * Windows platform: Windows Server 2008 SR2, Windows 7 SP1 Pro (WinPcap 4.1.3)
-* Linux platform: Centos 7.0 and Fedora 19 (LIBPCAP 1.5.3)
+* Linux platform: Centos 7.0 (LIBPCAP 1.5.3) and Fedora 19 (LIBPCAP 1.4.0)
 
