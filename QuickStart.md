@@ -23,12 +23,29 @@ Script will display command line arguments help, followed by list of interfaces 
 
 Let's assume we want to capture network packets on Yukon network card from the above list (index #0). This interface can be selected using command line argument `-interface:0`.
 
+### Example 1
+
+Imagine we are measuring latency of FIX server that receives orders and immediately acknowledges them.
+Server has FIX Acceptor on port 7777. Inbound messages (NewOrderSingle) are identified using FIX tag 11. Outbound messages (ExecutionReport) use the same tag to identify order they acknowledge. 
+
+```
+live-traffic.cmd -interface:0 -in:fix:11 -out:fix:11  "-filter:(tcp port 777)"
+```
+
+Utility is going to correlate inbound and outbound messages based on order ID (tag 11). By default utility assumes that direction of each packet can be determined relative to local IP address. We can also be more excplicit and specify this using -dir argument (direction relative to host 'sauron'):
+
+```
+live-traffic.cmd -interface:0 -in:fix:11 -out:fix:11  -dir:sauron "-filter:(tcp port 777)"
+```
+
+
+### Example 2
+
 The following example shows how to capture FIX conversation with Integral FX-Inside FIX Server. Here we assume that the server offers two FIX connections: 1) Market Data Session is running on port 2508; 2) Trading Session is running on port 2509. We are going to parse inbound FIX market data and extract tag QuoteEntryID(299) from bids and asks of market data prices. For outbound traffic we are going parse outbound FIX messages and extract tag QuoteID(117) from trade orders. Utility is going to correlate inbound and outbound messages based on the quote IDs.
 
 ```
 live-traffic.cmd -interface:0 -in:fix:299 -out:fix:117 -dir:2509:2508 "-filter:(tcp src port 2509) or (tcp dst port 2508)"
 ```
-
 ### Previously captured traffic processing
 
 This tool can also process previously captured network traffic. For example you can setup your own capture using Wireshark or TCPDump and later process it via this tool. 
